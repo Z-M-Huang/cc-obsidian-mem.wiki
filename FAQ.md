@@ -204,6 +204,44 @@ Yes. The plugin uses:
 
 ## Troubleshooting Questions
 
+### Why does `--continue` pick up the wrong session?
+
+If Claude's `--continue` command picks up an agent session instead of your actual conversation, this is caused by polluted session files from cc-obsidian-mem's background processes.
+
+**This was fixed in v1.0.4+** by using the `--no-session-persistence` flag.
+
+If you upgraded from an older version, you have two cleanup options:
+
+**Option 1: Delete all session history (simplest)**
+
+This removes all Claude Code session history. You won't be able to `--continue` any previous sessions.
+
+- **Windows:** Delete all contents in `%USERPROFILE%\.claude\projects`
+- **macOS/Linux:** `rm -rf ~/.claude/projects/*`
+
+**Option 2: Targeted cleanup (preserves other sessions)**
+
+Only removes sessions polluted by cc-obsidian-mem:
+
+**Windows (PowerShell):**
+```powershell
+Get-ChildItem "$env:USERPROFILE\.claude\projects" -Recurse -Filter "*.jsonl" |
+  Where-Object { (Get-Content $_.FullName -Raw) -match "cc-mem-agent|cc-obsidian-mem-" } |
+  Remove-Item -Force
+Get-ChildItem "$env:USERPROFILE\.claude\projects" -Recurse -Filter "sessions-index.json" |
+  Remove-Item -Force
+```
+
+**macOS/Linux:**
+```bash
+grep -rl "cc-mem-agent\|cc-obsidian-mem-" ~/.claude/projects --include="*.jsonl" | xargs rm -f
+find ~/.claude/projects -name "sessions-index.json" -delete
+```
+
+See [[Troubleshooting]] for more details.
+
+---
+
 ### Why isn't Claude using the memory tools?
 
 Claude needs to be told to use them. Add the memory instructions to your `CLAUDE.md` file. See [[Getting-Started#Step 5]].
