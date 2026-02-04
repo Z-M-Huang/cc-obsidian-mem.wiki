@@ -88,6 +88,18 @@ If updating doesn't help, reinstall:
 
 ---
 
+### Claude freezes with `--continue`
+
+**Problem:** `claude --continue` hangs before showing the input prompt.
+
+**This is a Claude Code bug**, not caused by cc-obsidian-mem. The freeze occurs even with the plugin uninstalled. It is a race condition in Claude Code's `--continue` startup path where the REPL input never mounts.
+
+**Workaround:** Use `claude` (fresh start) instead of `claude --continue`.
+
+**Tracking:** Report or upvote this issue at [Claude Code GitHub Issues](https://github.com/anthropics/claude-code/issues).
+
+---
+
 ## Plugin Not Working
 
 ### Plugin doesn't appear in `/plugin list`
