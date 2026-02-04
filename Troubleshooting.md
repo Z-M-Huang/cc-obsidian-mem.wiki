@@ -71,6 +71,23 @@ chmod -R u+rw ~/.claude/plugins/cc-obsidian-mem
 
 ---
 
+### Claude freezes on startup
+
+**Problem:** Claude Code hangs before showing the input prompt when the plugin is enabled.
+
+**This is fixed in v1.0.6.** Update the plugin:
+```
+/plugin update cc-obsidian-mem
+```
+
+If updating doesn't help, reinstall:
+```
+/plugin uninstall cc-obsidian-mem
+/plugin install cc-obsidian-mem
+```
+
+---
+
 ## Plugin Not Working
 
 ### Plugin doesn't appear in `/plugin list`
